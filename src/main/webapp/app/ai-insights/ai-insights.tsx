@@ -179,7 +179,9 @@ export default function AiInsights() {
         setDiagramError(null);
         stopPolling();
         try {
-            const runsRes = await axios.get('/api/garminRuns?size=20&sort=activityDate,desc');
+            // Ask for runs only: taking the 10 newest activities of any type let strength and elliptical
+            // sessions (which the analyzer drops) push real runs out, so as few as 5 runs were analyzed.
+            const runsRes = await axios.get('/api/garminRuns?activityType=running&size=10&sort=activityDate,desc');
             const runs = (runsRes.data?.content ?? runsRes.data ?? []).slice(0, 10);
             if (runs.length === 0) {
                 setSubmittingAnalysis(false);

@@ -19,7 +19,7 @@ public class GarminRunDTO {
     private String activityDate;
 
     @NotNull
-    @Pattern(regexp = "^(running|strength_training|elliptical)$", message = "Activity type must be running, strength_training, or elliptical")
+    @Pattern(regexp = "^(running|strength_training|elliptical|cycling|walking|hiking|other)$", message = "Activity type must be running, strength_training, elliptical, cycling, walking, hiking, or other")
     private String activityType;
 
     @NotNull

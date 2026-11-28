@@ -1,19 +1,23 @@
-# .github/dependabot.yml
 version: 2
 updates:
   - package-ecosystem: "maven"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    schedule: { interval: "weekly" }
+    groups:
+      maven-all: { patterns: ["*"] }
   - package-ecosystem: "docker"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    schedule: { interval: "weekly" }
+    groups:
+      docker-all: { patterns: ["*"] }
   - package-ecosystem: "npm"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    schedule: { interval: "weekly" }
+    groups:
+      npm-security: { applies-to: security-updates, patterns: ["*"] }
+      npm-all:      { applies-to: version-updates,  patterns: ["*"] }
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    schedule: { interval: "weekly" }
+    groups:
+      actions-all: { patterns: ["*"] }

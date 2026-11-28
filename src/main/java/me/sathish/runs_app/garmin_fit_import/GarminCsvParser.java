@@ -123,11 +123,21 @@ public class GarminCsvParser {
         return value.trim().replaceAll("^\"|\"$", "").trim();
     }
 
-    private String normalizeActivityType(String csvType) {
-        String lower = csvType.toLowerCase();
+    /**
+     * Maps Garmin's "Activity Type" column onto the app's activity types. Only real runs (Running,
+     * Treadmill Running, Trail Running, Track Running, Virtual Run...) become "running": everything that
+     * is not recognised used to fall through to "running" too, which made indoor cycling, walks and hikes
+     * count as runs in the AI analysis.
+     */
+    static String normalizeActivityType(String csvType) {
+        String lower = csvType == null ? "" : csvType.toLowerCase(java.util.Locale.ROOT);
         if (lower.contains("strength")) return "strength_training";
         if (lower.contains("elliptical")) return "elliptical";
-        return "running";
+        if (lower.contains("run")) return "running";
+        if (lower.contains("cycl") || lower.contains("bik") || lower.contains("ride")) return "cycling";
+        if (lower.contains("walk")) return "walking";
+        if (lower.contains("hik")) return "hiking";
+        return "other";
     }
 
     private Double parseDouble(String value) {

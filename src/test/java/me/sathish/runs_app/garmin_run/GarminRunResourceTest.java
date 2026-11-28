@@ -14,7 +14,8 @@ import org.springframework.test.context.jdbc.Sql;
  * Integration tests for GarminRun CRUD operations.
  * Tests REST API endpoints for creating, reading, updating, and deleting Garmin run activities.
  */
-@Sql("/data/garminRunData.sql")
+// BaseIT's class-level @Sql (users) is replaced, not merged, by a subclass's class-level @Sql, so list it again.
+@Sql({"/data/clearAll.sql", "/data/userData.sql", "/data/garminRunData.sql"})
 public class GarminRunResourceTest extends BaseIT {
 
     @Test
@@ -63,6 +64,22 @@ public class GarminRunResourceTest extends BaseIT {
                 .body("content", hasSize(1))
                 .body("content[0].id", equalTo(10007))
                 .body("content[0].activityName", equalTo("Morning 10K"));
+    }
+
+    @Test
+    public void getAllGarminRuns_withActivityType_returnsRunsOnly() {
+        // The AI Insights page asks for running only, so cross-training can't push real runs out of its window.
+        given()
+                .sessionId(getAdminSession())
+                .accept(ContentType.JSON)
+                .queryParam("activityType", "running")
+                .when()
+                .get("/api/garminRuns")
+                .then()
+                .statusCode(HttpStatus.OK.value())
+                .body("content", hasSize(3))
+                .body("content.activityType", everyItem(equalTo("running")))
+                .body("page.totalElements", equalTo(3));
     }
 
     @Test
@@ -161,7 +178,7 @@ public class GarminRunResourceTest extends BaseIT {
                 .post("/api/garminRuns")
                 .then()
                 .statusCode(HttpStatus.BAD_REQUEST.value())
-                .body("fieldErrors[0].message", containsString("Activity type must be running, strength_training, or elliptical"));
+                .body("fieldErrors[0].message", containsString("Activity type must be running, strength_training, elliptical, cycling, walking, hiking, or other"));
     }
 
     @Test

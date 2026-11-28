@@ -72,14 +72,23 @@ public class GarminRunResource {
                             name = "sort",
                             in = ParameterIn.QUERY,
                             schema = @Schema(implementation = String.class)
+                    ),
+                    @Parameter(
+                            name = "activityType",
+                            in = ParameterIn.QUERY,
+                            description = "Only activities of this type, e.g. running",
+                            schema = @Schema(implementation = String.class)
                     )
             }
     )
     @GetMapping
     public ResponseEntity<PagedResponse<GarminRunDTO>> getAllGarminRuns(
             @RequestParam(name = "filter", required = false) final String filter,
+            @Parameter(hidden = true) @RequestParam(name = "activityType", required = false) final String activityType,
             @Parameter(hidden = true) @SortDefault(sort = "activityDate", direction = Sort.Direction.DESC) @PageableDefault(size = 20) final Pageable pageable) {
-        Page<GarminRunDTO> page = garminRunService.findAll(filter, pageable);
+        Page<GarminRunDTO> page = activityType != null && !activityType.isBlank()
+                ? garminRunService.findAllByActivityType(activityType, pageable)
+                : garminRunService.findAll(filter, pageable);
         return ResponseEntity.ok(new PagedResponse<>(page));
     }
 

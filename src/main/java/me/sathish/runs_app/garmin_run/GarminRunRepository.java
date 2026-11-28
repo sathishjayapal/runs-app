@@ -12,6 +12,8 @@ public interface GarminRunRepository extends JpaRepository<GarminRun, Long> {
 
     Page<GarminRun> findAllById(Long id, Pageable pageable);
 
+    Page<GarminRun> findAllByActivityType(String activityType, Pageable pageable);
+
     GarminRun findFirstByCreatedById(Long id);
 
     GarminRun findFirstByUpdateById(Long id);

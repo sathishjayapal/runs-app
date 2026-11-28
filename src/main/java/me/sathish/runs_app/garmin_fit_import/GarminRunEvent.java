@@ -18,7 +18,7 @@ public class GarminRunEvent {
     private String status; // "SUCCESS", "SKIPPED", "FAILED"
     private String errorMessage; // Only populated for FAILED status
     private String fileName; // Source file name
-    private String activityType; // "running", "strength_training", "elliptical"
+    private String activityType; // "running", "strength_training", "elliptical", "cycling", "walking", "hiking", "other"
     private String maxHeartRate;
     private String calories;
 

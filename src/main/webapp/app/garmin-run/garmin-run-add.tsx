@@ -17,7 +17,7 @@ function getSchema() {
   return yup.object({
     activityId: yup.string().emptyToNull().required(),
     activityDate: yup.string().emptyToNull().required(),
-    activityType: yup.string().emptyToNull().required().oneOf(['running', 'strength_training', 'elliptical'], 'Invalid activity type'),
+    activityType: yup.string().emptyToNull().required().oneOf(['running', 'strength_training', 'elliptical', 'cycling', 'walking', 'hiking', 'other'], 'Invalid activity type'),
     activityName: yup.string().emptyToNull().required(),
     activityDescription: yup.string().emptyToNull(),
     elapsedTime: yup.string().emptyToNull().matches(/^\d{2}:\d{2}:\d{2}$/, 'Time must be in HH:MM:SS format'),
@@ -54,7 +54,11 @@ export default function GarminRunAdd() {
   const activityTypeOptions = new Map([
     ['running', 'Running'],
     ['strength_training', 'Strength Training'],
-    ['elliptical', 'Elliptical']
+    ['elliptical', 'Elliptical'],
+    ['cycling', 'Cycling'],
+    ['walking', 'Walking'],
+    ['hiking', 'Hiking'],
+    ['other', 'Other']
   ]);
 
   const useFormResult = useForm({

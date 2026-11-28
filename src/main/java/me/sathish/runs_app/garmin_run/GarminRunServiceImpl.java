@@ -25,6 +25,16 @@ public class GarminRunServiceImpl implements GarminRunService {
     }
 
     @Override
+    public Page<GarminRunDTO> findAllByActivityType(final String activityType, final Pageable pageable) {
+        final Page<GarminRun> page = garminRunRepository.findAllByActivityType(activityType, pageable);
+        return new PageImpl<>(page.getContent()
+                .stream()
+                .map(garminRun -> mapToDTO(garminRun, new GarminRunDTO()))
+                .toList(),
+                pageable, page.getTotalElements());
+    }
+
+    @Override
     public Page<GarminRunDTO> findAll(final String filter, final Pageable pageable) {
         Page<GarminRun> page;
         if (filter != null) {
