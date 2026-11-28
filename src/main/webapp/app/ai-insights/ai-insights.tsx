@@ -187,7 +187,18 @@ export default function AiInsights() {
                 setSubmittingAnalysis(false);
                 return;
             }
-            const jobRes = await axios.post('/api/rag/analyze', {runs, forceRefresh});
+            // Cross-training from the same window goes along as context, so the coach knows the strength and
+            // elliptical work already done instead of recommending it. Optional: the analysis runs without it.
+            const oldestRunDate = runs.map((r: any) => String(r.activityDate ?? '')).sort()[0] ?? '';
+            let crossTraining: any[] = [];
+            try {
+                const recentRes = await axios.get('/api/garminRuns?size=100&sort=activityDate,desc');
+                crossTraining = (recentRes.data?.content ?? []).filter((a: any) =>
+                    a.activityType !== 'running' && String(a.activityDate ?? '') >= oldestRunDate);
+            } catch {
+                crossTraining = [];
+            }
+            const jobRes = await axios.post('/api/rag/analyze', {runs, crossTraining, forceRefresh});
             const job: AnalysisJob = jobRes.data;
             setAnalysisJob(job);
             pollJobStatus(job.jobId);
