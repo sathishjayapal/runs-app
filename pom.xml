@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>4.1.1</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
     <groupId>me.sathish</groupId>
@@ -17,7 +17,7 @@
         <java.version>21</java.version>
         <!-- Override Spring Boot's pinned Tomcat (11.0.24) - fixes CVE-2026-65182, CVE-2026-65905, CVE-2026-68525 -->
         <tomcat.version>11.0.25</tomcat.version>
-        <testcontainers.version>1.20.4</testcontainers.version>
+        <testcontainers.version>2.0.5</testcontainers.version>
         <!-- Skip integration tests by default (require Docker). Override with -DskipITs=false -->
         <skipITs>true</skipITs>
     </properties>
@@ -34,7 +34,7 @@
             <dependency>
                 <groupId>io.netty</groupId>
                 <artifactId>netty-bom</artifactId>
-                <version>4.2.17.Final</version>
+                <version>4.2.21.Final</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -61,7 +61,7 @@
         <dependency>
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
-            <version>42.7.12</version>
+            <version>42.7.15</version>
             <scope>runtime</scope>
         </dependency>
         <dependency>
@@ -79,7 +79,7 @@
         <dependency>
             <groupId>io.github.wimdeblauwe</groupId>
             <artifactId>error-handling-spring-boot-starter</artifactId>
-            <version>5.0.0</version>
+            <version>5.1.1</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -92,12 +92,12 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>3.0.0</version>
+            <version>3.2.1</version>
         </dependency>
         <dependency>
             <groupId>com.rabbitmq</groupId>
             <artifactId>amqp-client</artifactId>
-            <version>5.33.1</version>
+            <version>5.38.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -143,7 +143,7 @@
         <dependency>
             <groupId>io.rest-assured</groupId>
             <artifactId>rest-assured</artifactId>
-            <version>6.0.0</version>
+            <version>6.3.0</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -154,17 +154,17 @@
         <dependency>
             <groupId>net.javacrumbs.shedlock</groupId>
             <artifactId>shedlock-spring</artifactId>
-            <version>5.10.2</version>
+            <version>7.12.0</version>
         </dependency>
         <dependency>
             <groupId>net.javacrumbs.shedlock</groupId>
             <artifactId>shedlock-provider-jdbc-template</artifactId>
-            <version>5.10.2</version>
+            <version>7.12.0</version>
         </dependency>
         <dependency>
             <groupId>com.garmin</groupId>
             <artifactId>fit</artifactId>
-            <version>21.141.0</version>
+            <version>21.222.0</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -173,12 +173,12 @@
         <dependency>
             <groupId>com.google.api-client</groupId>
             <artifactId>google-api-client</artifactId>
-            <version>2.6.0</version>
+            <version>2.9.2</version>
         </dependency>
         <dependency>
             <groupId>com.google.oauth-client</groupId>
             <artifactId>google-oauth-client-jetty</artifactId>
-            <version>1.35.0</version>
+            <version>1.39.0</version>
         </dependency>
         <dependency>
             <groupId>com.google.apis</groupId>
@@ -188,7 +188,7 @@
         <dependency>
             <groupId>com.google.auth</groupId>
             <artifactId>google-auth-library-oauth2-http</artifactId>
-            <version>1.24.0</version>
+            <version>1.58.0</version>
         </dependency>
     </dependencies>
 
@@ -212,7 +212,7 @@
             <plugin>
                 <groupId>com.github.eirslett</groupId>
                 <artifactId>frontend-maven-plugin</artifactId>
-                <version>1.15.4</version>
+                <version>2.0.2</version>
                 <executions>
                     <execution>
                         <id>nodeAndNpmSetup</id>
@@ -273,7 +273,7 @@
             <plugin>
                 <groupId>org.sonarsource.scanner.maven</groupId>
                 <artifactId>sonar-maven-plugin</artifactId>
-                <version>5.1.0.4751</version>
+                <version>5.9.0.7382</version>
             </plugin>
         </plugins>
     </build>
