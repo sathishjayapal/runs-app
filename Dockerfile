@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # Build stage
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-26 AS build
 WORKDIR /app
 
 # Copy pom.xml first for dependency caching
@@ -30,7 +30,7 @@ RUN --mount=type=cache,target=/root/.m2 \
     mvn package -DskipTests -B
 
 # Runtime stage
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
 # Patch OS-level packages (OpenSSL etc.) — this is the stage that actually ships,
