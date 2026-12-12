@@ -26,4 +26,7 @@ public interface GarminRunRepository extends JpaRepository<GarminRun, Long> {
 
     List<GarminRun> findByCreatedAtAfterOrderByCreatedAtDesc(OffsetDateTime since);
 
+    /** Used by the public dashboard. Case-insensitive because the data holds both "running" and "Running". */
+    List<GarminRun> findByActivityTypeIgnoreCase(String activityType);
+
 }

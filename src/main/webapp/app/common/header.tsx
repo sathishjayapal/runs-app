@@ -6,7 +6,7 @@ import {useAuth} from 'app/common/use-auth';
 
 export default function Header() {
   const { t } = useTranslation();
-  const {currentUser, isAdmin, logout} = useAuth();
+  const {currentUser, loading, isAdmin, logout} = useAuth();
   const headerRef = useRef<HTMLElement|null>(null);
 
   const handleClick = (event: Event) => {
@@ -57,13 +57,15 @@ export default function Header() {
               <li>
                 <Link to="/" className="block text-gray-500 p-2">{t('navigation.home')}</Link>
               </li>
+              {/* The data pages need a login, so the menu is only shown to logged-in users. */}
+              {currentUser && (
               <li className="relative">
                 <button type="button" className="js-dropdown block text-gray-500 p-2 cursor-pointer" id="navbarEntitiesLink"
                     aria-expanded="false">
                   <span>{t('navigation.entities')}</span>
                   <span className="text-[9px] align-[3px] pl-0.5">&#9660;</span>
                 </button>
-                <ul className="hidden block absolute right-0 bg-white border border-gray-300 rounded min-w-[10rem] py-2" aria-labelledby="navbarEntitiesLink">
+                <ul className="hidden block absolute right-0 z-50 bg-white border border-gray-300 rounded min-w-[10rem] py-2" aria-labelledby="navbarEntitiesLink">
                   {isAdmin() && <li><Link to="/runAppUsers"
                                           className="inline-block w-full hover:bg-gray-200 px-4 py-1">{t('runAppUser.list.headline')}</Link>
                   </li>}
@@ -81,6 +83,12 @@ export default function Header() {
                     </li>
                 </ul>
               </li>
+              )}
+              {!loading && !currentUser && (
+                <li className="ml-2">
+                  <Link to="/login" className="block text-gray-500 p-2">Sign in</Link>
+                </li>
+              )}
               {currentUser && (
                   <li className="relative ml-2">
                     <button type="button"
@@ -89,7 +97,7 @@ export default function Header() {
                       <span className="text-sm font-medium">{currentUser.username}</span>
                       <span className="text-[9px] align-[3px] pl-1">&#9660;</span>
                     </button>
-                    <ul className="hidden block absolute right-0 bg-white border border-gray-300 rounded min-w-[10rem] py-2"
+                    <ul className="hidden block absolute right-0 z-50 bg-white border border-gray-300 rounded min-w-[10rem] py-2"
                         aria-labelledby="navbarUserLink">
                       <li className="px-4 py-1 text-xs text-gray-500 border-b border-gray-200">
                         {currentUser.roles?.join(', ') || 'No roles'}

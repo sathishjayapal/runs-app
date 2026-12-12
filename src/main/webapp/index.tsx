@@ -103,7 +103,10 @@ axios.interceptors.response.use(
       console.error(`${error.config?.method?.toUpperCase()} ${error.config?.url} -> ${error.response.status}`,
           error.response.data, 'correlationId=' + error.response.headers?.['x-correlation-id']);
     }
-    if (error.response?.status === 401 && window.location.pathname !== '/login') {
+    // On the public home page "/", "who am I?" (/api/current-user) answering 401 just means "not logged in":
+    // the page then shows the public dashboard with a login widget. Everywhere else a 401 still goes to /login.
+    const isLoggedOutHome = window.location.pathname === '/' && error.config?.url === '/api/current-user';
+    if (error.response?.status === 401 && window.location.pathname !== '/login' && !isLoggedOutHome) {
       window.location.href = '/login';
       return Promise.reject(error);
     }

@@ -4,6 +4,7 @@ import me.sathish.runs_app.security.UserRoles;
 import org.springframework.boot.security.autoconfigure.actuate.web.servlet.EndpointRequest;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -56,6 +57,9 @@ public class RunsAppSecurityConfig {
                     .requestMatchers("/actuator/health", "/actuator/health/**").permitAll()
                     .requestMatchers(EndpointRequest.to("shutdown")).hasAuthority(UserRoles.ROLE_ADMIN)
                     .requestMatchers(EndpointRequest.toAnyEndpoint()).hasAnyAuthority(UserRoles.ROLE_ADMIN, UserRoles.ROLE_USER)
+                    // Public, read-only dashboard data for the home page. GET only, one exact path:
+                    // POST/PUT/DELETE here, and every other /api path, fall through to the rule below (login needed).
+                    .requestMatchers(HttpMethod.GET, "/api/public/dashboard").permitAll()
                     .requestMatchers("/api/**").authenticated()
                     .anyRequest().authenticated())
                 .formLogin(form -> form

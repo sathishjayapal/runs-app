@@ -1,73 +1,47 @@
 import React from 'react';
-import {Link} from 'react-router';
-import {useTranslation} from 'react-i18next';
 import useDocumentTitle from 'app/common/use-document-title';
 import {useAuth} from 'app/common/use-auth';
-import './home.css';
+import DashboardView, {useDashboardData} from 'app/dashboard/dashboard-view';
+import LoginForm from 'app/login/login-form';
 
-
+/**
+ * One home page for everyone: the public, read-only dashboard. Visitors who are not logged in get a
+ * sign-in widget beside it; logged-in users get the dashboard full width (the menu has the editable pages).
+ */
 export default function Home() {
-  const {t} = useTranslation();
-  const {isAdmin} = useAuth();
-  useDocumentTitle(t('home.index.headline'));
+  const {currentUser, loading} = useAuth();
+  const {state, data} = useDashboardData();
+  useDocumentTitle();
 
-  return (<>
-    <h1 className="grow text-3xl md:text-4xl font-medium mb-8">{t('home.index.headline')}</h1>
-    <p className="mb-4">
-      <strong>Runs App</strong> is a comprehensive running activity tracker that seamlessly integrates with <strong>Garmin
-      devices</strong> and <strong>Strava</strong>.
-      Import your running data from .FIT files, sync with Strava, and manage all your activities in one place.
-    </p><p className="mb-12">
-    <span>Explore the API documentation at</span>
-      <span> </span>
-    <a href={process.env.API_PATH + '/swagger-ui.html'} target="_blank" className="underline">Swagger UI</a>.
-    </p>
-    <div className="md:w-2/5 mb-12">
-      <h4 className="text-2xl font-medium mb-4">Explore Features</h4>
-      <div className="flex flex-col overflow-hidden rounded-lg border border-blue-200 bg-blue-50/40 shadow-sm">
-        {isAdmin() &&
-            <Link to="/runAppUsers"
-                  className="w-full border-b border-blue-100 px-4 py-2 transition-colors hover:bg-blue-100">User
-              Management</Link>}
-        <Link to="/garminRuns"
-              className={`w-full border-b border-blue-100 px-4 py-2 transition-colors hover:bg-blue-100 ${!isAdmin() ? 'rounded-t-lg' : ''}`}>Garmin
-          Runs</Link>
-        <Link to="/fileImportRecords"
-              className="w-full border-b border-blue-100 px-4 py-2 transition-colors hover:bg-blue-100">File
-          Import Records</Link>
-        <Link to="/stravaRuns" className="w-full px-4 py-2 transition-colors hover:bg-blue-100 rounded-b-lg">Strava
-          Runs</Link>
-      </div>
-    </div>
+  if (loading) {
+    return <div className="text-gray-500">Loading…</div>;
+  }
 
-    <div className="tech-stack-section">
-      <h2>Built With</h2>
-      <div className="tech-stack-grid">
-        <div className="tech-category">
-          <h3>Backend</h3>
-          <ul>
-            <li>Spring Boot + Java</li>
-            <li>PostgreSQL Database</li>
-            <li>Spring Security + OAuth2</li>
-          </ul>
-        </div>
-        <div className="tech-category">
-          <h3>Frontend</h3>
-          <ul>
-            <li>React + TypeScript</li>
-            <li>Webpack</li>
-            <li>Tailwind CSS</li>
-          </ul>
-        </div>
-        <div className="tech-category">
-          <h3>Integrations</h3>
-          <ul>
-            <li>Garmin FIT SDK</li>
-            <li>Strava API</li>
-            <li>Google OAuth</li>
-          </ul>
-        </div>
+  if (currentUser) {
+    return (
+      <>
+        <DashboardView state={state} data={data}/>
+        <p className="mt-2 text-sm text-gray-500">
+          API documentation: <a href={process.env.API_PATH + '/swagger-ui.html'} target="_blank" className="underline">Swagger UI</a>
+        </p>
+      </>
+    );
+  }
+
+  return (
+    <div className="lg:grid lg:grid-cols-3 lg:gap-8">
+      <div className="lg:col-span-2">
+        <DashboardView state={state} data={data}/>
       </div>
+      <aside className="mt-8 lg:mt-0" aria-label="Sign in">
+        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm lg:sticky lg:top-6">
+          <h2 className="mb-1 text-xl font-semibold text-gray-900">Sign in</h2>
+          <p className="mb-4 text-sm text-gray-500">
+            Sign in to import runs, keep a journal and manage the data. The dashboard on the left is public and read-only.
+          </p>
+          <LoginForm autoFocus={false}/>
+        </div>
+      </aside>
     </div>
-  </>);
+  );
 }
