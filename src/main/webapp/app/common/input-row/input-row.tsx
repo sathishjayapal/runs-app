@@ -7,8 +7,11 @@ import flatpickr from 'flatpickr';
 
 export default function InputRow({ useFormResult, object, field, type = 'text',
     required = false, disabled = false, inputClass = '', options }: InputRowParams) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const label = t(object + '.' + field + '.label') + (required ? '*' : '');
+  // Optional help line: shown only when a "<object>.<field>.help" translation key exists.
+  const helpKey = object + '.' + field + '.help';
+  const help = i18n.exists(helpKey) ? t(helpKey) : null;
 
   const { register, setValue, formState: { errors } } = useFormResult;
   let optionsMap = new Map();
@@ -107,6 +110,7 @@ export default function InputRow({ useFormResult, object, field, type = 'text',
         </div>
         ))}
         </>) : (<></>)}
+        {help && <p className="text-sm text-gray-500 mt-1 xl:w-3/4">{help}</p>}
         <InputErrors errors={errors} field={field} />
       </div>
       </>)}

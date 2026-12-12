@@ -335,13 +335,16 @@
       "label": "How Did You Feel?"
     },
     "bodyNotes": {
-      "label": "Body Notes"
+      "label": "Body Notes",
+      "help": "How your body felt: pain, tightness, injury, fatigue. Example: \"left knee tight after mile 3\"."
     },
     "contextNotes": {
-      "label": "Context Notes"
+      "label": "Context Notes",
+      "help": "What was going on around the run: work, sleep, weather, stress. Example: \"long workday, slept 5 hours, hot and humid\"."
     },
     "narrative": {
-      "label": "Narrative"
+      "label": "Narrative",
+      "help": "Anything else, in your own words. Skip numbers and workouts Garmin already records (distance, pace, heart rate, strength sessions)."
     },
     "activityLookup": {
       "searchPlaceholder": "Search by activity name, date, or ID...",

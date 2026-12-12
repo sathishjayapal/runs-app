@@ -18,7 +18,11 @@ interface RagAnswer {
 
 interface RecentAnalysis {
     id?: string | number;
+    documentId?: string;
     content?: string;
+    summary?: string;
+    totalRuns?: number;
+    totalDistanceMiles?: number;
     metadata?: Record<string, unknown>;
     createdAt?: string;
 }
@@ -604,16 +608,26 @@ export default function AiInsights() {
                         {recentAnalyses.map((analysis, idx) => (
                             <div key={analysis.id ?? idx}
                                  className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
-                                {analysis.content && (
+                                {(analysis.summary ?? analysis.content) ? (
                                     <p className="text-sm text-gray-700 leading-relaxed line-clamp-4">
-                                        {analysis.content}
+                                        {analysis.summary ?? analysis.content}
+                                    </p>
+                                ) : (
+                                    <p className="text-sm text-gray-500">No summary available.</p>
+                                )}
+                                {(analysis.totalRuns != null || analysis.totalDistanceMiles != null) && (
+                                    <p className="text-xs text-gray-500 mt-1">
+                                        {analysis.totalRuns != null && `${analysis.totalRuns} runs`}
+                                        {analysis.totalRuns != null && analysis.totalDistanceMiles != null && ' · '}
+                                        {analysis.totalDistanceMiles != null && `${analysis.totalDistanceMiles} mi`}
                                     </p>
                                 )}
-                                {!analysis.content && (
-                                    <pre className="text-xs font-mono text-gray-600 whitespace-pre-wrap">
+                                <details className="mt-2">
+                                    <summary className="text-xs text-gray-400 cursor-pointer">Raw data</summary>
+                                    <pre className="text-xs font-mono text-gray-600 whitespace-pre-wrap max-h-64 overflow-auto">
                                         {JSON.stringify(analysis, null, 2)}
                                     </pre>
-                                )}
+                                </details>
                                 {analysis.createdAt && (
                                     <p className="text-xs text-gray-400 mt-2">
                                         {new Date(analysis.createdAt).toLocaleString()}
